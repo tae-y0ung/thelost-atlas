@@ -1,0 +1,9 @@
+.diary-app.device-gate { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100svh; place-items: center; padding: 22px; }
+.device-desk { width: min(100%, 520px); }
+.device-brand { font: 700 32px/1.2 var(--diary-title-font); color: var(--desk-heading); margin-bottom: 12px; }
+.device-card h1 { color: var(--paper-heading); font: 700 26px/1.35 var(--serif); text-wrap: balance; }
+.device-card p { margin-block: 8px; line-height: 1.7; }
+.device-card .diary-field { display: block; width: 100%; font-size: max(16px, 1em); }
+.device-card .field-label { margin-top: 10px; }
+.device-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; padding: 8px 12px; margin-bottom: 14px; background: var(--parchment-color); color: var(--paper-ink); border: 1px solid var(--rule); }
+.device-strip .form-actions { margin-top: 0; }

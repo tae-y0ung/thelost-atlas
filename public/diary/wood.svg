@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="450" viewBox="0 0 768 450">
+  <filter id="wood"><feTurbulence type="fractalNoise" baseFrequency=".008 .28" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="768" height="450" filter="url(#wood)" opacity=".43"/>
+  <g fill="none" stroke="#140a07" opacity=".42"><path d="M0 91h768M0 178h768M0 275h768M0 369h768" stroke-width="1.5"/><path d="M0 94h768M0 181h768M0 278h768M0 372h768" stroke="#a1744c" opacity=".4"/></g>
+</svg>
