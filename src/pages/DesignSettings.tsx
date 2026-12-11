@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { BookPage, BookSpread } from "../diary/BookSpread";
 import { BackupPanel } from "../diary/BackupPanel";
 import { useDeviceControls } from "../diary/deviceControls";
@@ -117,12 +117,57 @@ function Slider({ field }: { field: SliderKey }) {
   const { preferences, change } = useDesign();
   const id = useId();
   const { label, min, max, step, initial, unit } = sliders[field];
+
   const value = preferences[field] ?? initial;
-  const valueLabel = field === "left" ? `왼쪽 ${value} · 오른쪽 ${100 - value}` : `${value}${unit}`;
-  return <div className="design-field">
-    <div className="design-field-head"><label htmlFor={id}>{label}</label><span aria-hidden="true">{valueLabel}</span></div>
-    <input id={id} type="range" name={field} min={min} max={max} step={step} value={value} aria-valuetext={valueLabel} onChange={(event) => change(field, event.currentTarget.valueAsNumber)} />
-  </div>;
+
+  // 드래그 중에는 임시 값만 변경
+  const [draft, setDraft] = useState(value);
+
+  // 외부에서 설정이 변경되면 임시 값도 동기화
+  useEffect(() => {
+    setDraft(value);
+  }, [value]);
+
+  const valueLabel = field === "left"
+    ? `왼쪽 ${draft} · 오른쪽 ${100 - draft}`
+    : `${draft}${unit}`;
+
+  // 드래그가 끝났을 때 실제 설정에 반영
+  const commit = (nextValue: number) => {
+    change(field, nextValue);
+  };
+
+  return (
+    <div className="design-field">
+      <div className="design-field-head">
+        <label htmlFor={id}>{label}</label>
+        <span aria-hidden="true">{valueLabel}</span>
+      </div>
+
+      <input
+        id={id}
+        type="range"
+        name={field}
+        min={min}
+        max={max}
+        step={step}
+        value={draft}
+        aria-valuetext={valueLabel}
+        onChange={(event) => {
+          setDraft(event.currentTarget.valueAsNumber);
+        }}
+        onPointerUp={(event) => {
+          commit(event.currentTarget.valueAsNumber);
+        }}
+        onKeyUp={(event) => {
+          commit(event.currentTarget.valueAsNumber);
+        }}
+        onBlur={(event) => {
+          commit(event.currentTarget.valueAsNumber);
+        }}
+      />
+    </div>
+  );
 }
 
 function ColorField({ field }: { field: ColorKey }) {
